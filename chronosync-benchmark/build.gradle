@@ -1,0 +1,22 @@
+// JMH performance benchmarks
+// Run with: ./gradlew :chronosync-benchmark:jmh
+plugins {
+    id 'me.champeau.jmh' version '0.7.2'
+}
+
+dependencies {
+    implementation project(':chronosync-domain')
+    implementation project(':chronosync-application')
+    implementation project(':chronosync-infrastructure')
+
+    jmh "org.openjdk.jmh:jmh-core:1.37"
+    jmhAnnotationProcessor "org.openjdk.jmh:jmh-generator-annprocess:1.37"
+}
+
+jmh {
+    warmupIterations = 3
+    iterations = 5
+    fork = 1
+    resultsFile = project.file("${project.buildDir}/reports/jmh/results.json")
+    resultFormat = 'JSON'
+}

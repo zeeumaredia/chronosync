@@ -1,0 +1,5 @@
+// Domain layer — pure Java, zero framework dependencies
+// Do NOT add Spring, gRPC, or any infrastructure library here.
+dependencies {
+    // Inherits: slf4j-api, junit-jupiter from root build.gradle
+}

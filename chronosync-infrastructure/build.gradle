@@ -1,0 +1,45 @@
+// Infrastructure layer — HLC implementation, RocksDB persistence, gRPC, SWIM gossip
+plugins {
+    id 'com.google.protobuf' version '0.9.4'
+}
+
+dependencies {
+    implementation project(':chronosync-domain')
+    implementation project(':chronosync-application')
+
+    // RocksDB embedded storage
+    implementation "org.rocksdb:rocksdbjni:${rocksdbVersion}"
+
+    // gRPC + Protobuf
+    implementation "io.grpc:grpc-stub:${grpcVersion}"
+    implementation "io.grpc:grpc-protobuf:${grpcVersion}"
+    implementation "io.grpc:grpc-netty-shaded:${grpcVersion}"
+    implementation "com.google.protobuf:protobuf-java:${protobufVersion}"
+
+    // Netty (async I/O)
+    implementation "io.netty:netty-all:${nettyVersion}"
+}
+
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:${protobufVersion}"
+    }
+    plugins {
+        grpc {
+            artifact = "io.grpc:protoc-gen-grpc-java:${grpcVersion}"
+        }
+    }
+    generateProtoTasks {
+        all()*.plugins {
+            grpc {}
+        }
+    }
+}
+
+sourceSets {
+    main {
+        proto {
+            srcDir 'src/main/proto'
+        }
+    }
+}

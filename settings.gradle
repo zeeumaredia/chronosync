@@ -1,0 +1,8 @@
+rootProject.name = 'chronosync'
+
+include 'chronosync-domain'               // Domain layer — Pure Java, zero framework deps
+include 'chronosync-application'          // Application layer — Use cases, DTOs, ports
+include 'chronosync-infrastructure'       // Infrastructure layer — HLC, RocksDB, gRPC, SWIM gossip
+include 'chronosync-presentation'         // Presentation layer — REST API, gRPC endpoints, CLI
+include 'chronosync-spring-boot-starter'  // Spring Boot auto-configuration
+include 'chronosync-benchmark'            // JMH performance benchmarks

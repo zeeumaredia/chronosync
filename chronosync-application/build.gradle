@@ -1,0 +1,5 @@
+// Application layer — use cases, DTOs, port interfaces
+// Depends on domain only. No infrastructure or framework libs.
+dependencies {
+    implementation project(':chronosync-domain')
+}

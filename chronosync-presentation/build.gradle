@@ -1,0 +1,14 @@
+// Presentation layer — REST API, gRPC service endpoints, CLI
+ext {
+    springBootVersion = '3.2.0'
+}
+
+dependencies {
+    implementation project(':chronosync-domain')
+    implementation project(':chronosync-application')
+    implementation project(':chronosync-infrastructure')
+
+    // Spring Web MVC — provides @RestController, @RequestMapping, @RequestBody, ResponseEntity, etc.
+    compileOnly "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+    compileOnly "org.springframework:spring-webmvc:6.1.1"
+}

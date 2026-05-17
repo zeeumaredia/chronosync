@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package io.chronosync.grpc;
+
+option java_package = "io.chronosync.infrastructure.grpc.proto";
+option java_outer_classname = "ChronoSyncProto";
+option java_multiple_files = true;
+
+service ClockSyncService {
+  rpc SyncClock(ClockSyncRequest) returns (ClockSyncResponse);
+  rpc GetClusterTime(Empty) returns (HLCTimestampProto);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}
+
+message HLCTimestampProto {
+  int64 physical = 1;
+  int32 logical = 2;
+  string node_id = 3;
+}
+
+message ClockSyncRequest {
+  HLCTimestampProto timestamp = 1;
+  string source_node_id = 2;
+}
+
+message ClockSyncResponse {
+  HLCTimestampProto updated_timestamp = 1;
+  bool success = 2;
+  string error_message = 3;
+}
+
+message HeartbeatRequest {
+  string node_id = 1;
+  HLCTimestampProto current_time = 2;
+}
+
+message HeartbeatResponse {
+  bool alive = 1;
+  HLCTimestampProto server_time = 2;
+}
+
+message Empty {}
